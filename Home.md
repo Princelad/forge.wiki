@@ -4,14 +4,16 @@ Welcome to the **Forge** documentation hub. Forge is a developer-first, terminal
 
 ## Quick Links
 
-- **[Getting Started](Getting-Started)** — Installation, build, and first run
-- **[Features](Features)** — Complete feature overview and current state
-- **[Architecture](Architecture)** — System design, modules, and data flow
-- **[Keyboard Shortcuts](Keyboard-Shortcuts)** — Complete keybinding reference
-- **[Development](Development)** — Contributing guide and code structure
-- **[API Reference](API-Reference)** — Core types and functions
-- **[Roadmap](Roadmap)** — Future features and planned work
-- **[FAQ](FAQ)** — Common questions and troubleshooting
+- **[Getting Started](Getting-Started.md)** — Installation, build, and first run
+- **[Features](Features.md)** — Complete feature overview and current state
+- **[Architecture](Architecture.md)** — System design, modules, and data flow
+- **[Keyboard Shortcuts](Keyboard-Shortcuts.md)** — Complete keybinding reference
+- **[Development](Development.md)** — Contributing guide and code structure
+- **[API Reference](API-Reference.md)** — Core types and functions
+- **[Workflows](Workflows.md)** — User workflows and interaction patterns
+- **[Performance](Performance.md)** — Benchmarks and optimization guidelines
+- **[Roadmap](Roadmap.md)** — Future features and planned work
+- **[FAQ](FAQ.md)** — Common questions and troubleshooting
 
 ## What is Forge?
 
@@ -94,4 +96,11 @@ GPL-3.0-only
 
 ---
 
-Need help? Check the [FAQ](FAQ) or open an issue on GitHub.
+**Additional Resources:**
+
+- **[CHANGELOG.md](../../CHANGELOG.md)** — Version history and release notes
+- **[CONTRIBUTING.md](../../CONTRIBUTING.md)** — Quick contributing guide
+
+---
+
+Need help? Check the [FAQ](FAQ.md) or open an issue on GitHub.

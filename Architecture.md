@@ -6,36 +6,57 @@ Forge is a terminal-based Git-aware project management system built with Rust. I
 
 ## Technology Stack
 
-- **Language**: Rust 1.70+
-- **UI Framework**: [ratatui](https://github.com/ratatui-org/ratatui) — Terminal UI rendering
-- **Git Integration**: [git2-rs](https://github.com/rust-lang/git2-rs) — libgit2 bindings
-- **Error Handling**: [color-eyre](https://github.com/yaahc/color-eyre) — Diagnostic error reporting
-- **Serialization**: `serde` + `serde_json` — Data persistence
-- **Other**: `crossterm` — Terminal control, `walkdir` — File traversal
+- **Language**: Rust 1.70+ (2021 edition)
+- **UI Framework**: [ratatui](https://github.com/ratatui-org/ratatui) 0.30.0 — Terminal UI rendering
+- **Git Integration**: [git2-rs](https://github.com/rust-lang/git2-rs) 0.20.3 — libgit2 bindings
+- **Error Handling**: [color-eyre](https://github.com/yaahc/color-eyre) 0.6.3 — Diagnostic error reporting
+- **Terminal Backend**: `crossterm` 0.29.0 — Terminal control and event handling
+- **Serialization**: `serde` 1.0 + `serde_json` — Data persistence
+- **Other**: `uuid` 1.19 — Unique identifiers, `walkdir` — File traversal
+- **State Management**: In-memory with Git-backed data
+- **Architecture Style**: Modular, event-driven, focus-based
 
 ## Project Structure
 
 ```
-src/
-├── main.rs              # Entry point and application loop
-├── lib.rs               # Public API exports
-├── data.rs              # Data models (Module, Developer, Project)
-├── git.rs               # Git operations (status, diff, history)
-├── key_handler.rs       # Keyboard event processing
-├── render_context.rs    # Rendering context and UI state
-├── screen.rs            # Screen base types and trait
-└── pages/               # UI screen implementations
-    ├── mod.rs
-    ├── dashboard.rs
-    ├── project_board.rs
-    ├── changes.rs
-    ├── commit_history.rs
-    ├── branch_manager.rs
-    ├── merge_visualizer.rs
-    ├── module_manager.rs
-    ├── settings.rs
-    ├── help.rs
-    └── main_menu.rs
+forge/
+├── Cargo.toml
+├── LICENSE
+├── README.md
+├── CONTRIBUTING.md
+├── CHANGELOG.md
+├── board.tldr
+├── benches/                 # Performance benchmarks
+│   ├── git_operations.rs
+│   └── data_operations.rs
+├── docs/
+│   └── wiki/                # Documentation wiki
+├── screenshots/
+│   ├── Board.png
+│   ├── Changes.png
+│   ├── Help.png
+│   └── Merge.png
+├── src/
+│   ├── main.rs              # App entrypoint, state, event loop
+│   ├── lib.rs               # Library exports for testing (git, data modules)
+│   ├── git.rs               # Git repository integration (git2 wrapper)
+│   ├── key_handler.rs       # Keyboard input → actions & action processor
+│   ├── screen.rs            # Screen layout & view routing
+│   ├── data.rs              # Data models (Project, Module, Change, Developer)
+│   ├── render_context.rs    # Centralized render parameter context (builder pattern)
+│   └── pages/
+│       ├── mod.rs
+│       ├── main_menu.rs         # Top-bar menu navigation
+│       ├── dashboard.rs         # Project list view with search
+│       ├── changes.rs           # Git file changes & commit input
+│       ├── commit_history.rs    # Commit list + details view
+│       ├── branch_manager.rs    # Branch list view with operations
+│       ├── merge_visualizer.rs  # Three-pane merge view with resolution
+│       ├── project_board.rs     # Kanban board
+│       ├── module_manager.rs    # Module/developer list view with CRUD
+│       ├── settings.rs          # Settings with live toggles
+│       └── help.rs              # Help overlay
+└── tests/                   # Integration tests
 ```
 
 ## Core Modules
@@ -212,4 +233,23 @@ Individual screen implementations, each implementing the `Screen` trait:
 - Diff generation limited to visible files
 - Large commit histories paginated (last 50 shown)
 - Terminal rendering optimized with ratatui's diff algorithm
-- See [Performance Benchmarks](https://github.com/yourusername/forge/wiki/Performance) for details
+- **Benchmarks**: See [Performance](Performance.md) for detailed benchmarks and complexity analysis
+
+### Key Performance Characteristics
+
+- **Repository Discovery**: ~10ms (I/O bottleneck)
+- **File Status Retrieval**: O(n) where n = number of files
+- **Commit History**: O(n) up to 50-commit limit
+- **Diff Preview**: O(file_size), generated on-demand and cached
+- **Data Operations**: Negligible (nanosecond range)
+
+For full benchmark results and optimization guidelines, see the [Performance wiki page](Performance.md).
+
+---
+
+## See Also
+
+- **[Performance](Performance.md)** — Detailed benchmarks and complexity analysis
+- **[Development](Development.md)** — Contributing and testing guide
+- **[Workflows](Workflows.md)** — User workflows and interaction patterns
+- **[Getting Started](Getting-Started.md)** — Installation and first run
