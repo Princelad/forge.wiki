@@ -4,16 +4,16 @@ Welcome to the **Forge** documentation hub. Forge is a developer-first, terminal
 
 ## Quick Links
 
-- **[Getting Started](Getting-Started.md)** — Installation, build, and first run
-- **[Features](Features.md)** — Complete feature overview and current state
-- **[Architecture](Architecture.md)** — System design, modules, and data flow
-- **[Keyboard Shortcuts](Keyboard-Shortcuts.md)** — Complete keybinding reference
-- **[Development](Development.md)** — Contributing guide and code structure
-- **[API Reference](API-Reference.md)** — Core types and functions
-- **[Workflows](Workflows.md)** — User workflows and interaction patterns
-- **[Performance](Performance.md)** — Benchmarks and optimization guidelines
-- **[Roadmap](Roadmap.md)** — Future features and planned work
-- **[FAQ](FAQ.md)** — Common questions and troubleshooting
+- **[Getting Started](https://github.com/Princelad/forge/wiki/Getting-Started)** — Installation, build, and first run
+- **[Features](https://github.com/Princelad/forge/wiki/Features)** — Complete feature overview and current state
+- **[Architecture](https://github.com/Princelad/forge/wiki/Architecture)** — System design, modules, and data flow
+- **[Keyboard Shortcuts](https://github.com/Princelad/forge/wiki/Keyboard-Shortcuts)** — Complete keybinding reference
+- **[Development](https://github.com/Princelad/forge/wiki/Development)** — Contributing guide and code structure
+- **[API Reference](https://github.com/Princelad/forge/wiki/API-Reference)** — Core types and functions
+- **[Workflows](https://github.com/Princelad/forge/wiki/Workflows)** — User workflows and interaction patterns
+- **[Performance](https://github.com/Princelad/forge/wiki/Performance)** — Benchmarks and optimization guidelines
+- **[Roadmap](https://github.com/Princelad/forge/wiki/Roadmap)** — Future features and planned work
+- **[FAQ](https://github.com/Princelad/forge/wiki/FAQ)** — Common questions and troubleshooting
 
 ## What is Forge?
 
@@ -98,9 +98,9 @@ GPL-3.0-only
 
 **Additional Resources:**
 
-- **[CHANGELOG.md](../../CHANGELOG.md)** — Version history and release notes
-- **[CONTRIBUTING.md](../../CONTRIBUTING.md)** — Quick contributing guide
+- **[CHANGELOG.md](https://github.com/Princelad/forge/blob/main/CHANGELOG.md)** — Version history and release notes
+- **[CONTRIBUTING.md](https://github.com/Princelad/forge/blob/main/CONTRIBUTING.md)** — Quick contributing guide
 
 ---
 
-Need help? Check the [FAQ](FAQ.md) or open an issue on GitHub.
+Need help? Check the [FAQ](https://github.com/Princelad/forge/wiki/FAQ) or open an issue on GitHub.
