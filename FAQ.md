@@ -180,6 +180,38 @@ Progress is a 0-100% indicator for module completion. Set manually based on actu
 - Try: `git status` to verify repo health
 - If corrupted, consider cloning from remote
 
+### What happens if my Git repository is corrupted?
+
+**Current Behavior:**
+
+Forge uses libgit2 for all Git operations and will display errors when corruption is detected:
+
+- **Missing/corrupted HEAD**: Branch name may show as empty, some operations will fail
+- **Corrupted index**: File staging, commits, and change listing will fail with error messages
+- **Missing objects**: Diffs may appear empty or operations may fail
+- **Locked index**: Operations fail if `.git/index.lock` exists (another Git process running)
+
+**Recommended Actions:**
+
+1. **Check repository health**: Run `git fsck` in a terminal to diagnose corruption
+2. **Remove index lock**: If operations fail with "index is locked", remove `.git/index.lock`
+3. **Rebuild index**: Run `git read-tree HEAD` to rebuild a corrupted index
+4. **Restore from backup**: For severe corruption, clone from remote or restore from backup
+5. **Use standard Git**: Forge doesn't currently auto-repair repositories (see Roadmap)
+
+**Prevention:**
+
+- Don't force-quit Forge during commit operations
+- Avoid running multiple Git clients simultaneously on the same repo
+- Keep repository backups and push to remotes regularly
+
+**Future Improvements** (Planned - see Roadmap):
+
+- Repository health check on startup
+- Automatic detection and repair of common index corruption
+- Graceful degradation (read-only mode when index is corrupted)
+- Better error messages with actionable recovery steps
+
 ## Performance & Optimization
 
 ### How can I speed up Git operations?
