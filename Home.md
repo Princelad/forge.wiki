@@ -36,7 +36,7 @@ Forge answers a core question:
 1. **Clone and build:**
 
    ```bash
-   git clone https://github.com/yourusername/forge.git
+   git clone https://github.com/Princelad/forge.git
    cd forge
    cargo build --release
    ```

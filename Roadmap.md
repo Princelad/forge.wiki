@@ -178,8 +178,8 @@ These features are candidates based on community feedback:
 
 Have an idea for a feature? Open an issue or discussion on GitHub:
 
-- [Issues](https://github.com/yourusername/forge/issues)
-- [Discussions](https://github.com/yourusername/forge/discussions)
+- [Issues](https://github.com/Princelad/forge/issues)
+- [Discussions](https://github.com/Princelad/forge/discussions)
 
 See the [Development](Development) guide for contribution workflow.
 
@@ -196,4 +196,4 @@ See the [Development](Development) guide for contribution workflow.
 
 ---
 
-**Want to help prioritize?** Vote on [issues](https://github.com/yourusername/forge/issues) or join [discussions](https://github.com/yourusername/forge/discussions)!
+**Want to help prioritize?** Vote on [issues](https://github.com/Princelad/forge/issues) or join [discussions](https://github.com/Princelad/forge/discussions)!

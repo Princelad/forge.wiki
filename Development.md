@@ -11,7 +11,7 @@
 ### Clone and Build
 
 ```bash
-git clone https://github.com/yourusername/forge.git
+git clone https://github.com/Princelad/forge.git
 cd forge
 cargo build
 ```
@@ -420,7 +420,7 @@ eprintln!("Debug: {:?}", value);
 
 ## Getting Help
 
-- Check existing issues: [Issues](https://github.com/yourusername/forge/issues)
+- Check existing issues: [Issues](https://github.com/Princelad/forge/issues)
 - Ask on discussions or community channels
 - See the [FAQ](FAQ.md) for common questions
 - Review the [Architecture](Architecture.md) wiki for system design
@@ -443,6 +443,6 @@ eprintln!("Debug: {:?}", value);
 
 ## Getting Help
 
-- Check existing issues: [Issues](https://github.com/yourusername/forge/issues)
+- Check existing issues: [Issues](https://github.com/Princelad/forge/issues)
 - Ask on discussions or community channels
 - See the [FAQ](FAQ) for common questions

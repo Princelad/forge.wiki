@@ -221,7 +221,7 @@ rm -rf .git/forge         # Delete merge tracking data
 
 ### How do I report a bug?
 
-Open an issue on [GitHub Issues](https://github.com/yourusername/forge/issues) with:
+Open an issue on [GitHub Issues](https://github.com/Princelad/forge/issues) with:
 
 - Steps to reproduce
 - Expected vs actual behavior
@@ -251,4 +251,4 @@ Forge treats the entire repository as one unit. For monorepos, it shows all modu
 
 ---
 
-**Can't find your answer?** Open an issue on [GitHub Issues](https://github.com/yourusername/forge/issues) or ask in Discussions.
+**Can't find your answer?** Open an issue on [GitHub Issues](https://github.com/Princelad/forge/issues) or ask in Discussions.
