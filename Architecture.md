@@ -41,9 +41,11 @@ forge/
 │   ├── lib.rs               # Library exports for testing (git, data modules)
 │   ├── git.rs               # Git repository integration (git2 wrapper)
 │   ├── key_handler.rs       # Keyboard input → actions & action processor
-│   ├── screen.rs            # Screen layout & view routing
+│   ├── screen.rs            # Screen layout, view routing, RenderContext
 │   ├── data.rs              # Data models (Project, Module, Change, Developer)
-│   ├── render_context.rs    # Centralized render parameter context (builder pattern)
+│   ├── async_task.rs        # Background Git operations (fetch, push, pull)
+│   ├── ui_utils.rs          # Shared UI rendering utilities
+│   ├── status_symbols.rs    # Visual status indicators
 │   └── pages/
 │       ├── mod.rs
 │       ├── main_menu.rs         # Top-bar menu navigation
@@ -92,34 +94,48 @@ Git operations wrapper:
 - Diff generation for file comparison
 - Commit history retrieval (last 50 commits)
 - Branch operations (list, create, switch, delete)
+- Remote operations (fetch, push, pull)
 - Merge conflict detection
+- Enhanced error handling with actionable troubleshooting steps
+
+### `async_task.rs`
+
+Background Git operations manager:
+
+- `TaskManager` — Spawns and tracks async Git operations
+- Background threads for fetch, push, pull
+- Non-blocking operation execution
+- Result polling and status tracking
 
 ### `key_handler.rs`
 
 - Keyboard event parsing
 - Key-to-action mapping
 - Screen-specific keybinding dispatch
-
-### `render_context.rs`
-
-UI state and rendering context:
-
-- `RenderContext` — Holds active screen, UI state, colors
-- Focus tracking for multi-pane layouts
-- Temporary state for modals and search
-- Theme configuration (Default, HighContrast)
+- Context-aware input handling (commit message mode)
 
 ### `screen.rs`
 
-Base types for screen implementations:
+Screen rendering and UI state:
 
-- `Screen` trait — Defines interface for all screens
-- Common rendering utilities
-- Screen lifecycle management
+- `RenderContext` — Bundles all render parameters (45 fields → 1 struct)
+- Screen layout routing based on AppMode
+- Multi-pane layout management
+- Theme application and styling
+- Help overlay rendering
+
+### `ui_utils.rs` & `status_symbols.rs`
+
+Shared UI utilities:
+
+- Common rendering patterns
+- Visual status indicators (✓, ✗, ⚠)
+- Pane ratio adjustment helpers
+- Deduplication of ~80 lines across page modules
 
 ### `pages/` Directory
 
-Individual screen implementations, each implementing the `Screen` trait:
+Individual screen implementations, each following consistent parameter patterns:
 
 | Module                | Purpose                       |
 | --------------------- | ----------------------------- |

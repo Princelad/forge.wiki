@@ -68,6 +68,14 @@
 - **Settings Persistence** — Configuration saved and restored
 - **Configurable Behavior** — Notifications and autosync toggles (placeholders for future features)
 
+### Remote Operations
+
+- **Fetch from Remote** — Press **f** in Dashboard or Changes view to fetch from origin
+- **Push to Remote** — Press **p** in Changes view to push commits to origin
+- **Pull from Remote** — Press **Ctrl+L** in Changes view to pull and merge from origin
+- **Background Operations** — Remote operations run asynchronously with spinner indicator
+- **Error Recovery** — Comprehensive error messages with actionable troubleshooting steps
+
 ### Search
 
 - **Live Project Search** — Press **Ctrl+F** to filter projects
@@ -76,12 +84,9 @@
 
 ## Not Yet Implemented 🔄
 
-### Remote Operations
+### Advanced Remote Operations
 
-- `git push`
-- `git pull`
-- `git fetch`
-- Remote branch tracking
+- Remote branch tracking and management
 
 ### AI/ML Features
 
@@ -109,10 +114,10 @@
 
 | Limitation               | Impact                                              |
 | ------------------------ | --------------------------------------------------- |
-| Local branches only      | Can't track or manage remote branches               |
+| Remote branch tracking   | Can't manage or switch to remote-only branches      |
 | Manual module management | Developers not auto-inferred from commits initially |
 | Single repository        | Cannot switch between multiple repos in one session |
-| No staging area editing  | Can't edit commits before pushing                   |
+| No interactive rebase    | Can't edit commits before pushing                   |
 | Limited commit history   | Shows last 50 commits only                          |
 
 ## Roadmap
