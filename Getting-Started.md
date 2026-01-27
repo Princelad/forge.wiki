@@ -80,6 +80,12 @@ sudo cp target/release/forge /usr/local/bin/
 3. Right pane shows full commit details
 4. View files changed and messages
 
+### Remote Operations
+
+- Press **f** in Dashboard or Changes to fetch from `origin` with progress
+- Press **p** in Changes to push the current branch to `origin`
+- Press **Ctrl+L** in Changes to pull and merge from `origin` (cancellable)
+
 ## Configuration
 
 Settings are accessible from the main menu:

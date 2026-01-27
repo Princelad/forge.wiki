@@ -73,30 +73,32 @@ All code must follow these standards:
 
 ```
 src/
-├── main.rs              # Entry point and event loop
+├── main.rs              # Entry point, app loop, page routing
 ├── lib.rs               # Public exports
+├── async_task.rs        # Background task manager + async git ops
 ├── data.rs              # Data models (Module, Developer, Project)
-├── git.rs               # Git operations wrapper
+├── git.rs               # Git operations wrapper (push/pull/fetch with progress)
 ├── key_handler.rs       # Keyboard event handling
-├── render_context.rs    # UI state management
-├── screen.rs            # Base screen trait
+├── screen.rs            # Base screen trait and Page enum
+├── status_symbols.rs    # UI status glyphs
+├── ui_utils.rs          # Shared UI helpers
+├── state/               # Page state structs (Dashboard/Changes/Board/Merge/Modules/Branches/History)
 └── pages/               # Screen implementations
-    ├── mod.rs
-    ├── main_menu.rs
-    ├── dashboard.rs
-    ├── project_board.rs
-    ├── changes.rs
-    ├── commit_history.rs
-    ├── branch_manager.rs
-    ├── merge_visualizer.rs
-    ├── module_manager.rs
-    ├── settings.rs
-    └── help.rs
+        ├── mod.rs
+        ├── main_menu.rs
+        ├── dashboard.rs
+        ├── project_board.rs
+        ├── changes.rs
+        ├── commit_history.rs
+        ├── branch_manager.rs
+        ├── merge_visualizer.rs
+        ├── module_manager.rs
+        ├── settings.rs
+        └── help.rs
 
-tests/                   # Integration tests
-benches/                 # Benchmarks
-  ├── git_operations.rs
-  └── data_operations.rs
+benches/                 # Criterion benchmarks
+├── git_operations.rs
+└── data_operations.rs
 ```
 
 ## Adding a New Screen
@@ -161,128 +163,36 @@ touch tests/my_feature.rs
 
 ## Testing
 
-### Unit Tests
+Forge ships with **155 unit + integration tests** plus **11 Criterion benchmarks** covering Git, data persistence, async tasks, key handling, and page state logic.
 
-Run all unit tests:
-
-```bash
-cargo test --lib
-```
-
-Run specific test:
+### Commands
 
 ```bash
-cargo test test_name -- --nocapture
+cargo test
+cargo clippy -- -D warnings
+cargo bench
 ```
 
-Run tests with output:
+### Coverage
 
-```bash
-cargo test --lib -- --nocapture
-```
-
-### Test Suite Overview
-
-Forge includes **23 comprehensive unit and integration tests** covering core logic:
-
-#### Git Integration Tests (7 tests in `src/git.rs`)
-
-- `test_gitclient_discover_valid_repo` — Repository discovery succeeds for valid repos
-- `test_gitclient_discover_invalid_path` — Discovery fails for non-existent paths
-- `test_head_branch_on_empty_repo` — Empty repo HEAD handling
-- `test_list_changes_empty_repo` — Empty repo has no changes
-- `test_list_changes_with_untracked_file` — Untracked files are detected and marked as Added
-- `test_stage_file` — Files can be staged successfully
-- `test_commit_data_type_alias` — Type alias compilation verification
-- `test_full_git_workflow` — Integration test covering create/commit/detect workflow
-
-#### Data Model Tests (15 tests in `src/data.rs`)
-
-**Enums and Structs:**
-
-- `test_file_status_creation` — FileStatus enum variants
-- `test_module_status_variants` — ModuleStatus enum variants
-- `test_change_struct_creation` — Change struct initialization
-- `test_developer_creation` — Developer struct creation
-- `test_module_creation_and_progress` — Module creation and progress tracking
-- `test_project_creation` — Project struct creation
-
-**FakeStore Operations:**
-
-- `test_fake_store_new` — FakeStore initialization
-- `test_fake_store_add_project` — Adding projects to store
-- `test_add_developer` — Adding developers to projects
-- `test_add_developer_duplicate` — Duplicate developer handling
-
-**Progress Tracking:**
-
-- `test_bump_progress_on_commit` — Progress increments on commits
-- `test_bump_progress_on_commit_caps_at_100` — Progress caps at 100% (saturation math)
-- `test_bump_progress_ignores_non_current_modules` — Only current modules get progress updates
-
-**Auto-Population:**
-
-- `test_auto_populate_developers_from_git` — Developers extracted from Git committers
-- `test_auto_populate_developers_no_duplicates` — Duplicate developers prevented via HashSet
-
-#### UI Event Tests (1 test in `src/key_handler.rs`)
-
-- `test_maps_basic_keys` — Core keybindings (q, ?, Tab, arrows) map correctly
-
-### Test Execution
-
-```bash
-# Run all tests
-cargo test --lib
-
-# Run specific module tests
-cargo test --lib git::
-cargo test --lib data::
-
-# Run with verbose output
-cargo test --lib -- --nocapture --test-threads=1
-```
-
-**Results:** ✅ All 23 tests pass | ✅ 100% pass rate | ✅ < 100ms execution time
-
-### Integration Tests
-
-Place test files in `tests/` directory. They'll run automatically with `cargo test`.
-
-```bash
-# Run integration tests only
-cargo test --test '*'
-```
+- Git integration, including remote fetch/pull/push with cancellation
+- Data models and JSON persistence stored under `.git/forge`
+- Async task manager and background channels
+- Key handler action mapping
+- Page states: Dashboard, Changes, Board, Merge, Module Manager, Branch Manager, Commit History
+- App wiring and screen routing in `main.rs`
 
 ### Benchmarks
 
-Forge uses [Criterion.rs](https://github.com/bheisler/criterion.rs) for performance benchmarking:
+- Framework: [Criterion.rs](https://github.com/bheisler/criterion.rs)
+- Suites: `git_operations` (repo discovery, status, history, branches, staging) and `data_operations` (module/developer CRUD, progress, auto-population)
+- Reports: `target/criterion/report/index.html`
 
-```bash
-# Run all benchmarks
-cargo bench
+### Tips
 
-# Run specific benchmark suite
-cargo bench --bench git_operations
-cargo bench --bench data_operations
-
-# Run specific benchmark
-cargo bench -- discover_repo
-
-# View HTML reports
-open target/criterion/report/index.html
-```
-
-**Current benchmark suites:**
-
-- **`git_operations`** (7 benchmarks) — Repository discovery, file status, staging, commit history, branches
-- **`data_operations`** (4 benchmarks) — Module/developer CRUD, progress tracking, auto-population
-
-**Key Performance Metrics:**
-
-- Repository discovery: ~9.65 ms (I/O bottleneck)
-- File status (50 files): ~2.79 ms
-- Commit history (50 commits): ~1.70 ms
+- Use `cargo test -- --nocapture` for verbose output
+- `cargo bench` compiles tests but marks them ignored during benchmark runs
+- Latest run (2026-01-28): `cargo test`, `cargo clippy -- -D warnings`, and `cargo bench` all completed. Benchmarks reported a mild regression on `stage_file` (~+1.4%) and an improvement on `unstage_file` (~-3.3%).
 - Data operations: nanosecond range
 
 For detailed benchmark results, see the [Performance wiki page](Performance.md).

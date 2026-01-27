@@ -6,15 +6,16 @@ Forge is an ongoing project. This roadmap outlines planned features and improvem
 
 ### 🔄 Remote Operations
 
-- [ ] `git push` — Push commits to remote
-- [ ] `git pull` — Pull changes from remote
-- [ ] `git fetch` — Fetch without merging
+- [x] `git push` — Push commits to remote
+- [x] `git pull` — Pull changes from remote
+- [x] `git fetch` — Fetch without merging
 - [ ] Remote branch tracking
 - [ ] Upstream tracking display
 
 **Impact:** Essential for collaboration workflows  
 **Complexity:** Medium  
-**Priority:** High
+**Priority:** High  
+**Delivered:** Push/pull/fetch shipped in v0.2.0 with progress reporting and cancellation
 
 ### 🐛 Bug Fixes & Polish
 
@@ -168,7 +169,7 @@ These features are candidates based on community feedback:
 
 ## Release Schedule
 
-- **v0.2.0** — Remote operations, bug fixes
+- **v0.2.0** — Remote operations + app state extraction (released)
 - **v0.3.0** — Advanced Git features, configuration
 - **v0.4.0** — AI/ML foundations
 - **v1.0.0** — Feature complete, stable API
@@ -185,14 +186,14 @@ See the [Development](Development) guide for contribution workflow.
 
 ## Known Limitations
 
-| Feature            | Status          | Notes                        |
-| ------------------ | --------------- | ---------------------------- |
-| Remote operations  | ❌ Planned      | Essential for real workflows |
-| Multi-repo         | ❌ Planned      | Complex architectural change |
-| Async operations   | ❌ Planned      | Prevents UI blocking         |
-| Custom keybindings | ❌ Planned      | Currently hardcoded          |
-| Undo/Redo          | ❌ Not planned  | Git handles versioning       |
-| SVN support        | ❌ Out of scope | Git-only project             |
+| Feature            | Status          | Notes                                                 |
+| ------------------ | --------------- | ----------------------------------------------------- |
+| Remote operations  | ✅ Delivered    | Push/pull/fetch with progress + cancellation (v0.2.0) |
+| Multi-repo         | ❌ Planned      | Complex architectural change                          |
+| Async operations   | ❌ Planned      | Prevents UI blocking                                  |
+| Custom keybindings | ❌ Planned      | Currently hardcoded                                   |
+| Undo/Redo          | ❌ Not planned  | Git handles versioning                                |
+| SVN support        | ❌ Out of scope | Git-only project                                      |
 
 ---
 
